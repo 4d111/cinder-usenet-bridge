@@ -59,10 +59,10 @@ Only the bridge is started. Your existing services remain unchanged.
 In Cinder, open **Settings → Extensions → Add Repository** and add:
 
 ```text
-https://gist.githubusercontent.com/4d111/6d609e0327c59ed3be6d2b72a4efd425/raw/repo.json
+https://raw.githubusercontent.com/4d111/cinder-usenet-bridge/main/extension/repo.json
 ```
 
-Install **Usenet Bridge**. The Gist includes both the extension and repository manifest, so no separate paste host is needed.
+Install **Usenet Bridge**. The GitHub repository includes the extension, manifest, bridge, and setup files, so no separate paste host is needed.
 
 For a different deployment, publish `extension/usenet-bridge.js` at a raw HTTPS URL and point `extension/repo.json`'s `scriptUrl` to it, then host that repository JSON.
 

@@ -36,7 +36,7 @@
         "order": "source",
         "limit": 40
       },
-      "scriptUrl": "https://gist.githubusercontent.com/4d111/6d609e0327c59ed3be6d2b72a4efd425/raw/usenet-bridge.js",
+      "scriptUrl": "https://raw.githubusercontent.com/4d111/cinder-usenet-bridge/main/extension/usenet-bridge.js",
       "minCinderVersion": "2.0.0"
     }
   ]
