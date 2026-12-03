@@ -1,0 +1,23 @@
+name: cinder-usenet-bridge
+
+services:
+  bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      STATE_FILE: /app/data/state.json
+      DOWNLOADS_BASE: /downloads
+    volumes:
+      - ./data:/app/data
+      # One host download directory; write access only if CLEANUP_ENABLED=true.
+      - ${DOWNLOADS_HOST_PATH:?Set DOWNLOADS_HOST_PATH in .env}:/downloads:${DOWNLOADS_MOUNT_MODE:-ro}
+    ports:
+      - "${BRIDGE_PORT:-8787}:8787"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8787/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

@@ -1,0 +1,10 @@
+{
+  "name": "cinder-usenet-bridge",
+  "version": "1.2.2",
+  "private": true,
+  "description": "Same-host Prowlarr/SABnzbd bridge and Cinder extension",
+  "scripts": {
+    "test": "node --test tests/extension.test.cjs && python3 -m unittest -v tests/test_app.py",
+    "check": "node --check extension/usenet-bridge.js && python3 -m py_compile app.py bridge_core.py && docker compose --env-file .env.example config --quiet"
+  }
+}

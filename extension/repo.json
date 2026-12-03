@@ -1,0 +1,43 @@
+{
+  "name": "Usenet Bridge for Cinder",
+  "author": "4d111",
+  "extensions": [
+    {
+      "id": "usenet-bridge",
+      "name": "Usenet Bridge",
+      "version": "1.2.2",
+      "description": "Search your Prowlarr indexers and download completed EPUB, PDF, comic, magazine and audiobook files from SABnzbd. No debrid required.",
+      "author": "4d111",
+      "icon": "server-outline",
+      "language": "Multilingual",
+      "contentType": "books",
+      "contentTypes": [
+        "ebook",
+        "audiobook",
+        "comic",
+        "manga",
+        "magazine"
+      ],
+      "excludeFromDefaultMetadataProviders": true,
+      "debridSupport": "none",
+      "debridDescription": "No debrid required. Uses your existing Prowlarr and SABnzbd installation through a self-hosted bridge.",
+      "capabilities": {
+        "search": true,
+        "discover": true,
+        "download": false,
+        "resolve": true,
+        "resolveOnDownload": true,
+        "searchDownloads": true,
+        "bookChapters": false,
+        "manga": false,
+        "audioStreaming": false
+      },
+      "downloadResults": {
+        "order": "source",
+        "limit": 40
+      },
+      "scriptUrl": "https://gist.githubusercontent.com/4d111/6d609e0327c59ed3be6d2b72a4efd425/raw/usenet-bridge.js",
+      "minCinderVersion": "2.0.0"
+    }
+  ]
+}
